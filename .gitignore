@@ -1,0 +1,6 @@
+.DS_Store
+/build/
+/target/
+
+# Personal Advent of Code puzzle inputs
+day*/input.txt
