@@ -21,7 +21,6 @@ long long common_ids(const std::string &input, auto comparator) {
     ++counts[num];
   }
 
-  // max queue shape: [frequency, num];
   std::priority_queue<std::pair<int, int>, std::vector<std::pair<int, int>>,
                       decltype(comparator)>
       pq(comparator);
