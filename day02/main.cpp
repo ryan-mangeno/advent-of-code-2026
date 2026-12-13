@@ -31,27 +31,35 @@ int distance_part1(const std::string &program) {
 }
 
 int distance_part2(std::string &program) {
-  int total_distance = 0;
 
-  std::sort(program.begin(), program.end(), [](const char a, const char b) {
-    if (color_to_index.find(a) != color_to_index.end() &&
-        color_to_index.find(b) != color_to_index.end()) {
-      int a_idx = color_to_index.at(a);
-      int b_idx = color_to_index.at(b);
-      return adj[0][a_idx] > adj[0][b_idx];
-    }
-    return false;
-  });
+  std::array<int, 6> counts{}; // all six counts start at 0
 
-  char cur_color = 'r';
-  for (const char next_color : program) {
-    if (color_to_index.find(next_color) == color_to_index.end())
+  for (char c : program) {
+    auto it = color_to_index.find(c);
+    if (it == color_to_index.end())
       continue;
 
-    int next_idx = color_to_index.at(next_color);
-    int cur_idx = color_to_index.at(cur_color);
-    total_distance += adj[cur_idx][next_idx];
+    ++counts[it->second];
+  }
+
+  // start at 'r' : 0
+  int base = 0;
+  int cur_color = 0;
+  counts[0] += 1;
+  int total_distance = 0;
+
+  for (int step = 0; step != 6; ++step) {
+    int next_color = (((base - step) % 6) + 6) % 6;
+
+    if (counts[next_color] == 0)
+      continue;
+
+    int transition_distance =
+        adj[cur_color][next_color] == 6 ? 0 : adj[cur_color][next_color];
+
+    total_distance += 6 * (counts[next_color] - 1);
     cur_color = next_color;
+    total_distance += transition_distance;
   }
 
   return total_distance;
