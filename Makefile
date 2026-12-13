@@ -1,11 +1,13 @@
 CXX = /usr/bin/clang++
 CXXFLAGS = -std=c++23 -Wall -Wextra -g
-INPUT ?= day01/input.txt
+INPUT ?= $@/input.txt
+DAYS = $(patsubst %/main.cpp,%,$(wildcard day*/main.cpp))
 
-.PHONY: run
-run: build/day01
-	./build/day01 $(INPUT)
+.PHONY: run $(DAYS)
 
-build/day01: day01/main.cpp Makefile
+$(DAYS): %: build/%
+	./build/$@ $(INPUT)
+
+build/%: %/main.cpp Makefile
 	mkdir -p build
 	$(CXX) $(CXXFLAGS) $< -o $@
