@@ -67,7 +67,7 @@ int distance_part2(std::string &program) {
 
 int main(int argc, char *argv[]) {
 
-  const std::string filename = argc > 1 ? argv[1] : "day62/input.txt";
+  const std::string filename = argc > 1 ? argv[1] : "day02/input.txt";
   std::ifstream file(filename);
   if (!file) {
     std::println(stderr, "Could not open {}", filename);
