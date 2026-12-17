@@ -1,5 +1,5 @@
-CXX = /usr/bin/clang++
-CXXFLAGS = -std=c++23 -Wall -Wextra -g
+CXX = clang++
+CXXFLAGS = -std=c++23 -stdlib=libc++ -Wall -Wextra -g
 INPUT ?= $@/input.txt
 DAYS = $(patsubst %/main.cpp,%,$(wildcard day*/main.cpp))
 
