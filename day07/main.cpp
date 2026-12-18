@@ -29,7 +29,6 @@ using Instruction = std::variant<Coordinates, Offset, Between>;
 using Instructions = std::unordered_map<std::string, Instruction>;
 using Input = std::vector<std::pair<std::string, Instruction>>;
 
-// Keep every input line, including repeated definitions needed by Part 2.
 Input parse_input(std::istream &input) {
   const std::regex at(R"(([A-Z]+) is at ([+-]?[0-9]+),([+-]?[0-9]+))");
   const std::regex from(
@@ -88,13 +87,11 @@ Coordinates part1(const Input &lines) {
   return dfs(instructions, "SHOVEL");
 }
 
-// Part 2: one row per equation, with x and y in the last two columns
 using Matrix = std::vector<std::vector<double>>;
 constexpr double zero_tolerance = 1e-10;
 
 std::vector<std::size_t> gauss_jordan(Matrix &matrix,
                                       std::size_t variable_columns) {
-  // A column without a pivot has no corresponding row
   std::vector<std::size_t> pivot_rows(variable_columns, matrix.size());
   std::size_t pivot_row = 0;
 
@@ -114,7 +111,6 @@ std::vector<std::size_t> gauss_jordan(Matrix &matrix,
     for (auto &value : row)
       value /= divisor;
 
-    // Clear this column above and below the pivot.
     for (std::size_t i = 0; i < matrix.size(); ++i) {
       if (i == pivot_row || matrix[i][col] == 0.0)
         continue;
@@ -136,7 +132,7 @@ std::vector<std::size_t> gauss_jordan(Matrix &matrix,
 }
 
 std::pair<double, double> part2(const Input &lines) {
-  // one column to each name, even if it only appears on the right
+
   std::unordered_map<std::string, std::size_t> columns;
   for (const auto &[name, inst] : lines) {
     columns.try_emplace(name, columns.size());
@@ -154,18 +150,18 @@ std::pair<double, double> part2(const Input &lines) {
     auto &row = matrix[i];
     const auto col = columns.at(name);
     if (const auto *coords = std::get_if<Coordinates>(&inst)) {
-      // A = (x, y)
+
       row[col] = 1;
       row[n] = coords->x;
       row[n + 1] = coords->y;
     } else if (const auto *offset = std::get_if<Offset>(&inst)) {
-      // A - origin = (dx, dy)
+
       row[col] = 1;
       row[columns.at(offset->from)] -= 1;
       row[n] = offset->delta.x;
       row[n + 1] = offset->delta.y;
     } else {
-      // 2M - A - B = (0, 0)
+
       const auto &[a, b] = std::get<Between>(inst);
       row[col] = 2;
       row[columns.at(a)] -= 1;
